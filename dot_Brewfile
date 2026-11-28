@@ -1,0 +1,37 @@
+# Official Amazon AWS command-line interface
+brew "awscli"
+# Resource monitor. C++ version and continuation of bashtop and bpytop
+brew "btop"
+# Manage your dotfiles across multiple diverse machines, securely
+brew "chezmoi"
+# Dependency manager for Cocoa projects
+brew "cocoapods"
+# Easiest way to build and release mobile apps
+brew "fastlane"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
+# GitHub command-line tool
+brew "gh"
+# UPnP IGD client library and daemon
+brew "miniupnpc"
+# Manage multiple Node.js versions
+brew "nvm"
+# Development kit for the Java programming language
+brew "openjdk@17"
+# PDF rendering library (based on the xpdf-3.0 code base)
+brew "poppler"
+# Theme for zsh
+brew "powerlevel10k"
+# Display and control your Android device
+brew "scrcpy"
+# UNIX shell (command interpreter)
+brew "zsh"
+# Tools for building Android applications
+cask "android-studio"
+# JetBrains tools manager
+cask "jetbrains-toolbox"
+# Remote desktop
+cask "parsec"
+npm "@google/gemini-cli"
+npm "corepack"
+npm "pnpm"
