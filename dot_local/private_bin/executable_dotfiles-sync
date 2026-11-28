@@ -54,6 +54,12 @@ for p in "$HOME"/.codex/skills/* "$HOME"/.claude/skills/*; do
   fi
 done
 
+# 1-2b) 이 맥에서 지운 항목은 동기화 목록에서도 빼기 (status 첫 글자 D = 마지막 적용 후 삭제됨)
+while IFS= read -r line; do
+  [ "${line:0:1}" = "D" ] || continue
+  chezmoi forget --force "$HOME/${line:3}" >>"$LOG" 2>&1 && log "삭제 반영: ${line:3}"
+done < <(chezmoi status 2>/dev/null)
+
 # 1-3) 바뀐 일반 파일 반영 (템플릿은 chezmoi가 건너뜀)
 chezmoi re-add >>"$LOG" 2>&1
 
