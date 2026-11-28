@@ -1,0 +1,8 @@
+#!/bin/bash
+# launchd에 자동 동기화 작업을 (다시) 등록한다.
+# plist hash: {{ include "private_Library/private_LaunchAgents/local.dotfiles-sync.plist.tmpl" | sha256sum }}
+set -euo pipefail
+PLIST="$HOME/Library/LaunchAgents/local.dotfiles-sync.plist"
+launchctl bootout "gui/$(id -u)/local.dotfiles-sync" 2>/dev/null || true
+launchctl bootstrap "gui/$(id -u)" "$PLIST"
+echo "[dotfiles] 자동 동기화 예약 작업 등록 완료"

@@ -1,0 +1,130 @@
+#!/bin/bash
+# dotfiles 자동 동기화 (launchd가 1시간마다 실행, 수동 실행도 가능)
+#   1) 이 맥에서 바뀐 설정·새 skill을 chezmoi 사본에 반영
+#   2) 비밀값 점검 → 문제 있으면 멈추고 알림
+#   3) 커밋 → GitHub 최신 내용 받기(rebase) → push
+#   4) 다른 맥이 올린 변경을 이 맥에 적용(chezmoi apply)
+# 로그: ~/Library/Logs/dotfiles-sync.log
+set -uo pipefail
+
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+LOG="$HOME/Library/Logs/dotfiles-sync.log"
+LOCK="${TMPDIR:-/tmp}/dotfiles-sync.lock"
+SRC="$(chezmoi source-path)"
+
+log() { echo "$(date '+%F %T') $*" >>"$LOG"; }
+notify() {
+  log "알림: $1"
+  osascript -e "display notification \"$1\" with title \"dotfiles 동기화\"" >/dev/null 2>&1 || true
+}
+fail() { notify "$1"; exit 1; }
+
+# 동시에 두 번 실행되지 않게
+if ! mkdir "$LOCK" 2>/dev/null; then
+  log "이미 실행 중이라 건너뜀"; exit 0
+fi
+trap 'rmdir "$LOCK" 2>/dev/null' EXIT
+
+log "----- 시작"
+cd "$SRC" || fail "chezmoi 폴더를 찾을 수 없어요"
+
+# 이전 실행이 rebase 도중 멈췄으면 사람이 봐야 함
+if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+  fail "이전 동기화가 충돌로 멈춘 상태예요. ~/.local/share/chezmoi 를 확인해 주세요"
+fi
+
+# 1-1) skills 링크를 상대 경로로 맞추기 (절대 경로면 다른 맥에서 깨짐)
+for l in "$HOME"/.claude/skills/*; do
+  [ -L "$l" ] || continue
+  t="$(readlink "$l")"
+  case "$t" in
+    "$HOME"/.codex/skills/*) ln -sfn "../../.codex/skills/${t#"$HOME"/.codex/skills/}" "$l"; log "링크 상대 경로로 변경: $l" ;;
+  esac
+done
+
+# 1-2) 새로 생긴 skill 추가 (.chezmoiignore 대상은 chezmoi가 알아서 건너뜀)
+managed="$(chezmoi managed --include=all 2>/dev/null)"
+for p in "$HOME"/.codex/skills/* "$HOME"/.claude/skills/*; do
+  [ -e "$p" ] || [ -L "$p" ] || continue
+  rel="${p#"$HOME"/}"
+  if ! grep -qxF "$rel" <<<"$managed"; then
+    # 빈 폴더는 건너뜀
+    if [ -d "$p" ] && [ ! -L "$p" ] && [ -z "$(ls -A "$p")" ]; then continue; fi
+    chezmoi add "$p" >>"$LOG" 2>&1 && log "새 항목 추가: $rel"
+  fi
+done
+
+# 1-3) 바뀐 일반 파일 반영 (템플릿은 chezmoi가 건너뜀)
+chezmoi re-add >>"$LOG" 2>&1
+
+# 1-4) 템플릿 파일이 이 맥에서 바뀌었는지 확인 → 자동 반영 불가, 적용 시 덮어쓰지 않도록 제외
+skip_targets=()
+while IFS= read -r line; do
+  [ -z "$line" ] && continue
+  code="${line:0:2}"; target="${line:3}"
+  case "$code" in R*|?R) continue ;; esac
+  src_file="$(chezmoi source-path "$HOME/$target" 2>/dev/null || true)"
+  if [[ "$src_file" == *.tmpl ]] && [ "${code:0:1}" != " " ]; then
+    skip_targets+=("$target")
+  fi
+done < <(chezmoi status 2>/dev/null)
+if [ ${#skip_targets[@]} -gt 0 ]; then
+  notify "템플릿 파일이 이 맥에서 바뀌었어요(자동 반영 안 됨): ${skip_targets[*]}"
+fi
+
+# 2) 비밀값 점검
+git add -A
+if ! git diff --cached --quiet; then
+  if git diff --cached -U0 | grep -E '^\+[^+]' | grep -Eqi \
+    'gh[pousr]_[A-Za-z0-9]{20,}|github_pat_|figd_|sk-[A-Za-z0-9_-]{20,}|xox[abprs]-|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|(api[_-]?key|secret|token|password|passwd)["'"'"' ]*[:=][ ]*["'"'"'][^"'"'"' ]{12,}'; then
+    git reset -q
+    fail "비밀값으로 보이는 내용이 있어서 올리지 않았어요. 로그를 확인해 주세요"
+  fi
+  changed="$(git diff --cached --name-only | head -5 | tr '\n' ' ')"
+  git commit -q -m "자동 동기화: $(hostname -s) $(date '+%F %H:%M')" -m "$(git diff --cached --name-only)"
+  log "커밋: $changed"
+fi
+
+# 3) 최신 내용 받기 → push
+if ! git pull -q --rebase origin main >>"$LOG" 2>&1; then
+  git rebase --abort >/dev/null 2>&1
+  fail "GitHub 내용과 충돌해서 멈췄어요. ~/.local/share/chezmoi 를 확인해 주세요"
+fi
+if [ -n "$(git log origin/main..HEAD --oneline)" ]; then
+  git push -q origin main >>"$LOG" 2>&1 || fail "push에 실패했어요. 네트워크나 GitHub 인증을 확인해 주세요"
+  log "push 완료"
+fi
+
+# 4) 이 맥에 적용 (이 맥에서 바뀐 템플릿 파일은 덮어쓰지 않음)
+before_brew="$(shasum "$HOME/.Brewfile" 2>/dev/null)"
+pending="$(chezmoi status 2>/dev/null)"
+if [ -n "$pending" ]; then
+  if [ ${#skip_targets[@]} -eq 0 ]; then
+    chezmoi apply --force --no-tty >>"$LOG" 2>&1; rc=$?
+  else
+    targets=()
+    while IFS= read -r t; do
+      keep=1
+      for s in "${skip_targets[@]}"; do [ "$t" = "$s" ] && keep=0; done
+      [ $keep -eq 1 ] && targets+=("$HOME/$t")
+    done < <(chezmoi managed --include=files,symlinks 2>/dev/null)
+    chezmoi apply --force --no-tty "${targets[@]}" >>"$LOG" 2>&1; rc=$?
+  fi
+  [ $rc -eq 0 ] || fail "설정 적용 중 오류가 났어요. 로그를 확인해 주세요"
+  applied="$(echo "$pending" | grep -v '^ R' | awk '{print $2}' | tr '\n' ' ')"
+  if [ -n "${applied// /}" ]; then
+    log "적용 완료: $applied"
+    notify "다른 맥의 설정 변경을 적용했어요. 새 터미널부터 반영돼요"
+  fi
+fi
+
+# mise: 고정한 버전이 없으면 설치 (이미 있으면 바로 끝남)
+if command -v mise >/dev/null && ! (cd "$HOME" && mise install --yes >>"$LOG" 2>&1); then
+  notify "mise 버전 설치 중 오류가 났어요"
+fi
+# Brewfile이 바뀌었으면 설치할 게 있는지 알림만 (설치는 직접)
+if [ "$before_brew" != "$(shasum "$HOME/.Brewfile" 2>/dev/null)" ] && ! brew bundle check --global >/dev/null 2>&1; then
+  notify "Brewfile에 새 프로그램이 있어요. 'brew bundle --global' 을 실행해 주세요"
+fi
+
+log "----- 끝"
