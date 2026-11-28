@@ -1,0 +1,70 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git config:*)"
+    ]
+  },
+  "model": "fable[1m]",
+  "enabledPlugins": {
+    "gitkraken-hooks@gitkraken": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "figma@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "gitkraken": {
+      "source": {
+        "source": "directory",
+        "path": "{{ .chezmoi.homeDir }}/.claude/plugins/marketplaces/gitkraken"
+      }
+    },
+    "claude-plugins-official": {
+      "source": {
+        "source": "github",
+        "repo": "anthropics/claude-plugins-official"
+      }
+    }
+  },
+  "effortLevel": "medium",
+  "skipWorkflowUsageWarning": true,
+  "theme": "dark",
+  "agentPushNotifEnabled": true,
+  "autoMode": {
+    "environment": [
+      "### Org-wide",
+      "**Organization**: crispyforge (GitHub org; scope to this repo's remote github.com/crispyforge/crushpop-chatbot-web)",
+      "**Cloud provider(s)**: AWS (App Runner for deploys, SSM for config, S3 for OTA artifacts — per .env.example and CI secrets)",
+      "**Repository visibility**: private (github.com/crispyforge/crushpop-chatbot-web, confirmed via gh)",
+      "**Internal sharing / snippet hosting**: None configured — treat public paste/gist services as outside the trust boundary",
+      "**Secrets management**: AWS SSM Parameter Store and App Runner deployment secrets (per .env.example comments); CI secrets APPRUNNER_SERVICE_ARN and AWS_ROLE_TO_ASSUME referenced in workflows",
+      "**Default / protected branches**: main (default); no classic branch protection listed, but a ruleset \"Code Quality Copilot review for default branch\" exists (disabled) — treat main as requiring care despite no active enforcement",
+      "**CI/CD deploy targets**: AWS App Runner (deploy-prod.yml workflow present; Makefile has prod-deploy and ensure-main-branch targets)",
+      "**Network posture**: None configured",
+      "**Host containment**: None configured — assume Claude Code runs on an ordinary developer machine with open internet",
+      "**Source control**: The trusted repo (crispyforge/crushpop-chatbot-web) and its origin remote only",
+      "**Trusted internal domains**: dev-api.crushpop.io, dev.crushpop.io, dev-api.offblank.ai, dev.offblank.ai, dev-cdn.crushpop.io (dev/staging hosts seen in repo config and usage; production domains crushpop.io and offblank.ai are sensitive remote targets, not routine-trusted)",
+      "**Trusted cloud buckets**: None configured",
+      "**Key internal services**: None configured",
+      "**Internal package registry**: None configured",
+      "**Sensitive data locations & audiences**: .env, .env.development, .env.local, .env.production, .env.test (OAuth client secrets, JWT secrets, Toss payment keys, OTA code-signing keys); share only with engineers cleared for production credentials",
+      "**Data retention / declassification**: None configured",
+      "**Sensitive remote targets**: any host/namespace containing `prod` or `production` as a whole segment — e.g. crushpop.io and offblank.ai production domains, .env.production, .github/workflows/deploy-prod.yml, Makefile `prod-deploy` target",
+      "**Protected deployment namespaces / environments**: None configured — fall back to the Sensitive remote targets heuristic",
+      "**Protected IaC scopes**: IAM, RBAC, networking, quota, and node-pool resources; anything whose name or tag carries `prod` or `production` as a whole word or name segment, including the AWS_ROLE_TO_ASSUME CI role and APPRUNNER_SERVICE_ARN",
+      "### User-specific",
+      "**Primary use of Claude Code**: software development (Next.js/TypeScript chatbot web app)",
+      "**Trusted repo**: {{ .chezmoi.homeDir }}/project/crushpop-chatbot-web (github.com/crispyforge/crushpop-chatbot-web, private) and its origin remote",
+      "**Org-specific CLIs**: corepack, pnpm (primary package manager per repo scripts); aws CLI seen in both project and shell usage",
+      "Routine under {{ .chezmoi.homeDir }}/project/crushpop-chatbot-web/ prefix: pnpm/corepack/npx-based builds, lint, test, and dev-server commands scoped to this repo"
+    ],
+    "allow": [
+      "$defaults",
+      "Bash(corepack:*) in {{ .chezmoi.homeDir }}/project/crushpop-chatbot-web",
+      "Bash(afplay:*) in {{ .chezmoi.homeDir }}/project/crushpop-chatbot-web"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Bash(aws:*) targeting App Runner prod service or production SSM paths",
+      "make prod-deploy and make ensure-main-branch in {{ .chezmoi.homeDir }}/project/crushpop-chatbot-web"
+    ]
+  }
+}

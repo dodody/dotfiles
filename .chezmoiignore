@@ -1,0 +1,17 @@
+# 동기화하지 않는 파일 (chezmoi가 add·apply 모두 건너뜀)
+# 기기별 앱 설정·토큰 포함
+.codex/config.toml
+.codex/auth.json
+.codex/skills/.system
+# 로그인 정보·대화 기록
+.claude.json
+.claude/projects
+.claude/.credentials.json
+# SSH 키 (config만 동기화)
+.ssh/id_*
+.ssh/known_hosts*
+.ssh/*.pem
+# 비밀값
+**/.env
+**/.env.*
+.config/crushpop

@@ -1,0 +1,13 @@
+Host test-crushpop-frontend
+  HostName 13.125.233.124
+  User frontend-deploy
+  IdentityFile ~/.ssh/crushpop-test-frontend
+  IdentitiesOnly yes
+
+Host github-personal
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/id_ed25519_github_personal
+  IdentitiesOnly yes
+  AddKeysToAgent yes
+  UseKeychain yes
