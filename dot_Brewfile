@@ -14,6 +14,8 @@ brew "ffmpeg"
 brew "gh"
 # UPnP IGD client library and daemon
 brew "miniupnpc"
+# Polyglot runtime manager (asdf rust clone)
+brew "mise"
 # Manage multiple Node.js versions
 brew "nvm"
 # Development kit for the Java programming language

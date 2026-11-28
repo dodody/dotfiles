@@ -1,0 +1,12 @@
+# 전역 기본 버전 (회사·집 맥 공통, chezmoi로 동기화)
+# 프로젝트 폴더에 mise.toml 이 있으면 그쪽이 우선한다.
+# Java는 아직 Homebrew openjdk@17 + ~/.zshrc 의 JAVA_HOME 으로 관리한다.
+[tools]
+node = "24.11.1"
+ruby = "4.0.5"
+"gem:cocoapods" = "1.17.0"
+
+# 기존 nvm처럼 .nvmrc 로 자동 전환하지 않는다 (전환 전 동작 유지).
+# 자동 전환을 원하면 아래 줄의 주석을 푼다.
+# [settings]
+# idiomatic_version_file_enable_tools = ["node"]
