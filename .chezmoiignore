@@ -15,3 +15,6 @@
 **/.env
 **/.env.*
 .config/crushpop
+
+# 저장소 안내 문서 (홈 폴더에 깔지 않음)
+README.md
