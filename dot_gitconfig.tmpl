@@ -1,0 +1,33 @@
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+# 기본 커밋 계정: 회사 맥(dody)은 회사 계정, 그 외(집 맥)는 개인 계정
+[user]
+{{- if eq .chezmoi.username "dody" }}
+	name = dodyyyyy
+	email = dody@thecrispy.com
+{{- else }}
+	name = dodody
+	email = dodyveloper@gmail.com
+{{- end }}
+	signingKey = 
+[gpg]
+	format = 
+	program = gpg
+[commit]
+	gpgSign = false
+[tag]
+	forceSignAnnotated = false
+[gpg "ssh"]
+	program = 
+	allowedSignersFile = 
+# 회사 저장소(crispyforge)는 어느 맥에서든 회사 계정으로 커밋
+[includeIf "hasconfig:remote.*.url:https://github.com/crispyforge/**"]
+	path = ~/.gitconfig-work
+[includeIf "hasconfig:remote.*.url:git@github.com:crispyforge/**"]
+	path = ~/.gitconfig-work
+# ~/sideProject 안의 저장소는 어느 맥에서든 개인 계정으로 커밋
+[includeIf "gitdir:~/sideProject/"]
+	path = ~/.gitconfig-personal
