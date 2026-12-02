@@ -45,7 +45,7 @@ description: 기능 단위 Notion 문서(기획·개발 정리, 기존 구현 �
 - 캡처에 기기·브랜드·테마를 적는다(예: Android 실기기 Crushpop 다크).
 - Notion 표 셀 안의 이미지는 렌더링되지 않는다. 이미지는 표 밖에 단독 블록으로 넣는다.
 - 업로드: `notion-create-file-upload` → curl로 전송 → `<image source="file-upload://..." />`. 1시간 안에 페이지에 붙인다.
-- 와이어프레임·다이어그램처럼 HTML로 그린 것은 이미지로 캡처하지 말고 HTML 블록으로 넣는다: `notion-create-attachment`(content에 HTML, filename `.html`) → `<embed source="file-upload://..." />`. 노션 폭(약 700~900px)에 맞게 고정 너비 대신 줄바꿈되는 레이아웃으로 만든다.
+- 와이어프레임은 이미지로 캡처하지 말고 HTML 블록으로 넣는다. 스타일·구성·업로드 절차는 `notion-html-wireframe` 스킬을 따른다.
 - dev에서 상태를 바꿔 캡처했다면(차단 등) 끝나고 원래대로 되돌리고 결과에 알린다. 실제 기록이 남는 동작(신고 전송 등)은 하지 않는다.
 
 ## 공유 전 점검 ("이 문서 점검해줘")

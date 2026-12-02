@@ -18,6 +18,7 @@
 - development를 main에 반영하기 위한 커밋 목록 정리, 커밋 제외, main·prod-deploy 대상 PR 요청은 `release-commit-list` 스킬을 따른다.
 - crushpop·offblank dev에서 테스트 계정의 성인인증을 넣기·해제·만료시키는 요청은 `adult-verification-dev` 스킬을 따른다.
 - 기능 단위 Notion 문서(기획·개발 정리, 작업 결과)를 쓰거나 댓글 피드백으로 고칠 때는 `feature-notion-doc` 스킬을 따른다.
+- Notion 문서에 화면 흐름·진입점·기획 제안을 HTML 와이어프레임 블록으로 넣을 때는 `notion-html-wireframe` 스킬을 따른다.
 
 # 임시 worktree 정리와 GitKraken 경로 관리
 
