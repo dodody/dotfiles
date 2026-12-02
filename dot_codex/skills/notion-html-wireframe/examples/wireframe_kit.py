@@ -55,7 +55,7 @@ table.t th{background:#f5f7fa}
 .chip{height:16px;display:inline-flex;align-items:center;font-size:7px;font-weight:600;border:1px solid #aab2bd;border-radius:3px;padding:0 4px;color:#333;position:relative;background:#fff}
 .txt{height:5px;border-radius:3px;background:#edf0f4;margin-top:6px}
 .cta{position:absolute;left:10px;right:10px;bottom:10px;height:24px;border-radius:3px;background:#dfe4ea;color:#333;font-size:8px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.tap{position:absolute;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,rgba(166,255,0,1) 0%,rgba(166,255,0,.7) 30%,rgba(166,255,0,.25) 55%,rgba(166,255,0,0) 72%);transform:translate(-50%,-50%);z-index:20;pointer-events:none}
+.tap{position:absolute;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle,rgba(166,255,0,.55) 0%,rgba(166,255,0,.38) 30%,rgba(166,255,0,.14) 55%,rgba(166,255,0,0) 72%);transform:translate(-50%,-50%);z-index:20;pointer-events:none}
 .dim{position:absolute;inset:0;background:rgba(25,35,50,.18);z-index:5}
 .modal{position:absolute;left:12px;right:12px;top:50%;transform:translateY(-50%);background:#fff;border:1.5px solid #3b424b;border-radius:3px;padding:12px 10px 10px;z-index:6}
 .modal .mt{font-size:9.5px;font-weight:700;text-align:center}
