@@ -1,6 +1,6 @@
 ---
 name: release-commit-list
-description: development를 main(또는 다른 배포 브랜치)에 반영하기 전에 커밋 목록을 정리하거나, 특정 커밋을 빼고 반영하라는 요청, main·prod-deploy 대상 PR 생성 요청에 사용한다("main에 merge할 건데 커밋 리스트 정리해줘", "이 커밋 빼고 올려줘", "main에서 prod-deploy로 PR 만들어줘").
+description: 사용자가 "prod deploy"라고 입력하면 main → prod-deploy 배포 PR을 만든다(merge하지 않음). 또한 development를 main(또는 다른 배포 브랜치)에 반영하기 전에 커밋 목록을 정리하거나, 특정 커밋을 빼고 반영하라는 요청, main·prod-deploy 대상 PR 생성 요청에 사용한다("main에 merge할 건데 커밋 리스트 정리해줘", "이 커밋 빼고 올려줘", "main에서 prod-deploy로 PR 만들어줘").
 ---
 
 # main 반영용 커밋 정리
@@ -51,6 +51,7 @@ description: development를 main(또는 다른 배포 브랜치)에 반영하기
 
 ## prod-deploy 대상 PR
 
+- 사용자가 "prod deploy"라고 입력하면 아래 규칙으로 PR을 확인 없이 바로 만들고 PR URL·제목·버전(추정 여부 포함)·포함 커밋 수를 보고한다. merge는 하지 않는다. 배포할 커밋이 없으면 PR을 만들지 않고 알린다.
 - main → prod-deploy PR은 `origin/prod-deploy..origin/main`의 비병합 커밋으로 범위를 정하고, 같은 head·base로 열린 PR이 있는지 먼저 확인한다.
 - 제목은 `prod - <버전>` 형식이다. 직전 prod PR 제목의 버전에서 다음 번호를 추정했으면 결과에 추정값이라고 알린다.
 - 본문은 버전 제목과 마크다운 표로 작성한다. `항목 | PR | 내용`을 `|`로 이은 줄글은 GitHub에서 표로 보이지 않아 읽기 어려우므로 쓰지 않는다.

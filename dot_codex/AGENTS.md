@@ -4,21 +4,25 @@
 - 기존 관련 항목을 갱신하고, 같은 규칙을 요청별 기억 메모나 프로젝트별 문서에 중복 기록하지 않는다.
 - 특정 작업에서만 쓰는 긴 절차는 `~/.codex/skills/<스킬 이름>/SKILL.md`에서 관리하고, 이 파일에는 아래 `작업별 스킬`에 언제 쓰는지 한 줄만 남긴다. 해당 작업 절차에 관한 요청은 그 스킬 파일을 갱신한다.
 - 새 스킬을 만들면 Claude Code에서도 읽도록 `~/.claude/skills/<스킬 이름>`에 같은 폴더를 가리키는 심볼릭 링크를 만든다. 스킬 내용을 복사해 두 곳에 두지 않는다.
+- 이 파일, 스킬, `~/.claude/CLAUDE.md`의 실제 파일은 `~/dotfiles`(private 저장소 `dodyyyyy/dotfiles`)에 있고 원래 경로는 심볼릭 링크다. 이 파일들을 고치면 작업을 마칠 때 `~/dotfiles`에서 해당 변경만 커밋하고 push한다. 이 push는 따로 확인받지 않는다.
 
 # 작업별 스킬
 
 - QA 관련 Notion 링크나 Crashlytics 이슈 링크로 조사·수정·검증을 시작하면 `qa-work-doc` 스킬을 따라 `QA 작업 정리` 문서를 만들거나 갱신한다.
+- QA 관련 Slack·Notion 링크로 QA 이슈를 조사·수정하거나 "qa capture"라고 입력하면 `qa-capture` 스킬을 따른다. 재현 방법·원인·서버/프론트엔드 판정을 먼저 보고하고 멈추며, 수정하면 조건별 전후 비교 캡처를 공유한다.
+- 사용자가 "capture"·"캡처"라고만 입력하면 `capture` 스킬로 작업 중인 화면을 작업 플랫폼 하나에서 두 브랜드 × 라이트·다크 × 성인인증·미인증으로 찍어 보여준다.
 - 이미지 파일이나 에셋 경로를 주며 이미지 적용·교체를 요청하면 `image-asset-uri` 스킬을 따른다.
 - 실기기 Metro 연결·미러링 요청이나 실기기 UI 확인은 `device-metro-mirroring` 스킬을 따른다.
 - PR 제목·본문 작성이나 PR 생성 요청은 `create-pr` 스킬을 따른다.
-- 웹 dev 배포나 `dev-deploy` PR 요청은 `web-dev-deploy-pr` 스킬을 따른다.
+- "dev deploy" 입력, 웹 dev 배포나 `dev-deploy` PR 요청은 `web-dev-deploy-pr` 스킬을 따른다. "prod deploy" 입력은 `release-commit-list` 스킬의 prod-deploy PR 규칙을 따른다. 둘 다 PR 생성까지만 하고 merge하지 않는다.
 - 피그마 링크·노드를 주며 UI를 피그마와 비교·수정하라는 요청은 `figma-ui-match` 스킬을 따른다.
 - 빌드·lint·타입 오류 확인 요청은 `check-build-errors` 스킬을 따른다.
 - crushpop과 offblank 두 브랜드의 화면을 비교·검증하라는 요청은 `brand-variant-check` 스킬을 따른다.
 - development를 main에 반영하기 위한 커밋 목록 정리, 커밋 제외, main·prod-deploy 대상 PR 요청은 `release-commit-list` 스킬을 따른다.
 - crushpop·offblank dev에서 테스트 계정의 성인인증을 넣기·해제·만료시키는 요청은 `adult-verification-dev` 스킬을 따른다.
 - 기능 단위 Notion 문서(기획·개발 정리, 작업 결과)를 쓰거나 댓글 피드백으로 고칠 때는 `feature-notion-doc` 스킬을 따른다.
-- Notion 문서에 화면 흐름·진입점·기획 제안을 HTML 와이어프레임 블록으로 넣을 때는 `notion-html-wireframe` 스킬을 따른다.
+- "wireframe"·"와이어프레임" 입력이나 Notion 문서에 화면 흐름·진입점·기획 제안을 HTML 와이어프레임 블록으로 넣을 때는 `notion-html-wireframe` 스킬을 따른다.
+- 사용자가 "Interview"·"인터뷰"라고 입력하면 `interview` 스킬을 따른다.
 
 # 임시 worktree 정리와 GitKraken 경로 관리
 
