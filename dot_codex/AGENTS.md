@@ -4,7 +4,7 @@
 - 기존 관련 항목을 갱신하고, 같은 규칙을 요청별 기억 메모나 프로젝트별 문서에 중복 기록하지 않는다.
 - 특정 작업에서만 쓰는 긴 절차는 `~/.codex/skills/<스킬 이름>/SKILL.md`에서 관리하고, 이 파일에는 아래 `작업별 스킬`에 언제 쓰는지 한 줄만 남긴다. 해당 작업 절차에 관한 요청은 그 스킬 파일을 갱신한다.
 - 새 스킬을 만들면 Claude Code에서도 읽도록 `~/.claude/skills/<스킬 이름>`에 같은 폴더를 가리키는 심볼릭 링크를 만든다. 스킬 내용을 복사해 두 곳에 두지 않는다.
-- 이 파일, 스킬, `~/.claude/CLAUDE.md`의 실제 파일은 `~/dotfiles`(private 저장소 `dodyyyyy/dotfiles`)에 있고 원래 경로는 심볼릭 링크다. 이 파일들을 고치면 작업을 마칠 때 `~/dotfiles`에서 해당 변경만 커밋하고 push한다. 이 push는 따로 확인받지 않는다.
+- 이 파일, 스킬, `~/.claude/CLAUDE.md`는 chezmoi(private 저장소 `dodody/dotfiles`, 사본 `~/.local/share/chezmoi`)로 회사·집 맥에 동기화한다. 원래 경로의 파일을 직접 고치면 `~/.local/bin/dotfiles-sync`가 1시간마다 커밋·push한다. 작업을 마칠 때 `~/.local/bin/dotfiles-sync`를 실행해 바로 올리고, 이 push는 따로 확인받지 않는다.
 
 # 작업별 스킬
 
