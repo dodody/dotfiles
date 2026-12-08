@@ -12,7 +12,7 @@
 - QA 관련 Slack·Notion 링크로 QA 이슈를 조사·수정하거나 "qa capture"라고 입력하면 `qa-capture` 스킬을 따른다. 재현 방법·원인·서버/프론트엔드 판정을 먼저 보고하고 멈추며, 수정하면 조건별 전후 비교 캡처를 공유한다.
 - 사용자가 "capture"·"캡처"라고만 입력하면 `capture` 스킬로 작업 중인 화면을 작업 플랫폼 하나에서 두 브랜드 × 라이트·다크 × 성인인증·미인증으로 찍어 보여준다.
 - 이미지 파일이나 에셋 경로를 주며 이미지 적용·교체를 요청하면 `image-asset-uri` 스킬을 따른다.
-- 실기기 Metro 연결·미러링 요청이나 실기기 UI 확인은 `device-metro-mirroring` 스킬을 따른다.
+- `aos metro` 입력, 실기기 Metro 연결·미러링 요청이나 실기기 UI 확인은 `device-metro-mirroring` 스킬을 따른다.
 - PR 제목·본문 작성이나 PR 생성 요청은 `create-pr` 스킬을 따른다.
 - "dev deploy" 입력, 웹 dev 배포나 `dev-deploy` PR 요청은 `web-dev-deploy-pr` 스킬을 따른다. "prod deploy" 입력은 `release-commit-list` 스킬의 prod-deploy PR 규칙을 따른다. 둘 다 PR 생성까지만 하고 merge하지 않는다.
 - 피그마 링크·노드를 주며 UI를 피그마와 비교·수정하라는 요청은 `figma-ui-match` 스킬을 따른다.
