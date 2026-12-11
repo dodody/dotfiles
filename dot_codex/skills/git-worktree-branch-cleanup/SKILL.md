@@ -46,7 +46,7 @@ description: '"워크트리 정리", "worktree 전부 정리", "로컬 브랜치
   - ① 원격 브랜치는 없지만 PR이 병합됐거나 같은 내용이 원격에 있음
   - ② 원격에도 있고 모두 push됨. 로컬에서 지워도 `git switch`로 다시 받을 수 있다.
   - ③ 남은 worktree가 쓰는 중이라 지금 지울 수 없음
-  - 유지: `development`, `main`, `prod-deploy`, `dev-deploy`와 현재 브랜치
+  - 유지: `development`, `main`, `prod-deploy`, `dev-deploy`, 앱 저장소의 버전별 브랜치(`1.1.0/dev`, `1.1.0/release`처럼 `<버전>/dev`·`<버전>/release` 형식)와 현재 브랜치. 원격에 있어도 삭제 후보에 넣지 않는다.
 - 삭제 범위를 하나만 묻고, 고른 브랜치만 `git branch -D`로 지운다.
 - 출력의 `(was 해시)`로 `git branch <이름> <해시>` 복구 방법을 알려준다.
 - 원격 브랜치 삭제(`git push --delete`)는 하지 않는다.
