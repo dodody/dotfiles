@@ -17,6 +17,7 @@
 - "dev deploy" 입력, 웹 dev 배포나 `dev-deploy` PR 요청은 `web-dev-deploy-pr` 스킬을 따른다. "prod deploy" 입력은 `release-commit-list` 스킬의 prod-deploy PR 규칙을 따른다. 둘 다 PR 생성까지만 하고 merge하지 않는다.
 - 피그마 링크·노드를 주며 UI를 피그마와 비교·수정하라는 요청은 `figma-ui-match` 스킬을 따른다.
 - 빌드·lint·타입 오류 확인 요청은 `check-build-errors` 스킬을 따른다.
+- crushpop-chatbot-web에서 구조·역할 분리·FSD·패턴 점검 요청("FSD 체크", "구조 리뷰" 등)은 저장소의 `fsd-check` 대신 개인 확장판 `crushpop-fsd-check` 스킬을 따른다.
 - crushpop과 offblank 두 브랜드의 화면을 비교·검증하라는 요청은 `brand-variant-check` 스킬을 따른다.
 - development를 main에 반영하기 위한 커밋 목록 정리, 커밋 제외, main·prod-deploy 대상 PR 요청은 `release-commit-list` 스킬을 따른다.
 - crushpop·offblank dev에서 테스트 계정의 성인인증을 넣기·해제·만료시키는 요청은 `adult-verification-dev` 스킬을 따른다.
