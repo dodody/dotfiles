@@ -18,6 +18,7 @@
 - PR 제목·본문 작성이나 PR 생성 요청은 `create-pr` 스킬을 따른다. 모든 커밋과 PR 생성 전에는 배포 PR을 포함해 이 스킬의 ‘불필요해진 코드 점검’을 적용한다.
 - "dev deploy"는 명시한 프로젝트를 우선하고, 지정이 없으면 현재 저장소의 Git 원격으로 구분한다. 대상이 불명확하면 어느 프로젝트인지 질문한다.
 - `crushpop-chatbot-rn`의 "dev deploy" 또는 RN 개발 OTA 배포 요청은 `rn-dev-deploy` 스킬로 `development`의 `Publish Development OTA`를 실행한다.
+- `crushpop-chatbot-web`에서 "new dev deploy"와 "new prod deploy"는 아래 기존 배포 PR 규칙보다 우선한다. `docs/development-deployment.md`에 따라 `node .github/scripts/web-deploy.mjs dev <shared|dmm|all> [브랜치]`(대상 생략 시 질문) 또는 `node .github/scripts/web-deploy.mjs prod`(운영 초안 PR 준비까지만)를 실행한다. 신규 워크플로가 없으면 기존 방식으로 자동 대체하지 않는다.
 - `crushpop-chatbot-web`의 "dev deploy", 웹 dev 배포나 `dev-deploy` PR 요청은 `web-dev-deploy-pr` 스킬을 따른다. "prod deploy" 입력은 `release-commit-list` 스킬의 prod-deploy PR 규칙을 따른다. 두 PR 모두 생성까지만 하고 merge하지 않는다.
 - 피그마 링크·노드를 주며 UI를 피그마와 비교·수정하라는 요청은 `figma-ui-match` 스킬을 따른다.
 - 빌드·lint·타입 오류 확인 요청은 `check-build-errors` 스킬을 따른다.
