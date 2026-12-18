@@ -1,6 +1,6 @@
 ---
 name: web-dev-deploy-pr
-description: crushpop-chatbot-web에서 "dev deploy"를 입력하거나 웹 dev 배포 또는 development → dev-deploy PR 생성을 요청할 때 사용한다. PR 생성까지만 하고 merge하지 않는다. RN 개발 OTA 배포는 rn-dev-deploy를 사용한다.
+description: 사용자가 "dev deploy"라고 입력하거나, crushpop-chatbot-web의 웹 dev 배포나 development → dev-deploy PR 생성을 요청받았을 때 사용한다. PR 생성까지만 하고 merge하지 않는다. 배포 범위 커밋 확인, 중복 PR 확인, `YYYY-MM-DD FE Dev 배포` 제목과 커밋 목록 본문 규칙을 담는다.
 ---
 
 # 웹 dev 배포 PR
