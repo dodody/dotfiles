@@ -16,8 +16,26 @@ description: crushpop·offblank dev DB의 데이터를 직접 고쳐 원하는 �
 
 - crushpop과 offblank dev는 같은 DB·같은 계정을 쓴다. 한 번 바꾸면 두 브랜드에 함께 반영된다.
 - 접속 정보는 `~/.config/crushpop/dev-db.env`(권한 600)의 `POSTGRES_URL`에 있다. 비밀번호를 대화·커밋·문서에 옮겨 적지 않는다.
-- 회사 IP에서만 접속된다. 연결하지 못하면 회사 네트워크(VPN) 연결을 사용자에게 요청한다.
+- 회사 IP에서만 접속된다. OpenVPN Connect의 해외 VPN(대만·홍콩·도쿄·미국)이 켜져 있으면 DB 연결도 해외 IP로 나가 시간 초과가 나므로, 아래 `VPN 제어`를 따른다.
 - 조회 결과에 나온 다른 사람의 이메일·대화 내용 같은 개인정보는 보고·문서·PR에 옮기지 않는다.
+
+## VPN 제어
+
+해외 VPN은 국가별 화면 테스트용이고, 회사 DB 접속용이 아니다. DB 작업 전에 끄고, 끝나면 원래 켜져 있던 것을 다시 켠다.
+
+```bash
+scutil --nc list | grep openvpn          # (Connected) 줄의 ID와 이름을 적어 둔다. ID는 맥마다 다르다
+scutil --nc stop <ID>                    # DB 작업 전에 끄기
+route -n get default | grep interface    # utun*이 아니면(예: en0) VPN을 거치지 않는 상태
+scutil --nc start <ID>                   # DB 작업 후 다시 켜기
+scutil --nc status <ID> | head -1        # Connected인지 확인
+```
+
+- 켜진 VPN이 없으면 끄거나 켜지 않는다. 없던 연결을 새로 켜지 않는다.
+- 끄기 전에 어떤 VPN을 잠시 끄는지 알린다. DB 작업이 실패해도 반드시 다시 켜고, 다시 켜졌는지까지 보고한다.
+- 해외 IP로 화면을 확인하는 테스트는 `VPN 끄기 → DB 변경 → VPN 켜기 → 화면 확인` 순서로 한다. DB를 되돌릴 때도 같은 순서로 끄고 켠다.
+- 명령으로 꺼지거나 켜지지 않으면 OpenVPN Connect 창에서 직접 바꿔 달라고 사용자에게 요청한다.
+- VPN을 껐는데도 시간 초과가 나면 지금 네트워크가 회사 IP가 아닌 것이므로, 회사 네트워크 연결을 사용자에게 요청한다.
 
 ## 실행
 

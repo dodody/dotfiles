@@ -9,7 +9,7 @@ description: crushpop·offblank dev 환경에서 테스트 계정의 성인인�
 
 - 대상은 dev DB(`db-crushpop-dev...rds.amazonaws.com`)뿐이다. crushpop과 offblank dev는 같은 DB·같은 계정을 쓰므로 한 번 바꾸면 두 브랜드에 함께 반영된다.
 - 접속 정보는 `~/.config/crushpop/dev-db.env`(권한 600)의 `POSTGRES_URL`에 있다. 비밀번호를 대화·커밋·문서에 옮겨 적지 않는다.
-- 회사 IP에서만 접속된다. 연결 시간 초과가 나면 회사 네트워크(VPN) 연결을 사용자에게 요청한다.
+- 회사 IP에서만 접속된다. 연결 시간 초과가 나면 `dev-db-test` 스킬의 `VPN 제어`에 따라 해외 VPN을 잠시 끄고, 그래도 안 되면 회사 네트워크 연결을 사용자에게 요청한다.
 - 스크립트는 주소에 `-dev.`가 없으면 실행을 거부한다. 운영 DB에 같은 작업을 하지 않는다.
 
 ## 판정 규칙 (BE `services/adult_consent.py`, `database/dao/identity_dao.py`)

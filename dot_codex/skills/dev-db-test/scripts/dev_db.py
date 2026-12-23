@@ -207,7 +207,7 @@ async def main() -> None:
         c = await asyncpg.connect(db_url(), timeout=10, server_settings={
             "application_name": "dev-db-test-skill", "statement_timeout": "30000", "lock_timeout": "5000"})
     except (TimeoutError, OSError) as e:
-        sys.exit(f"dev DB에 연결하지 못했습니다({type(e).__name__}). 회사 네트워크(VPN) 연결을 확인하세요.")
+        sys.exit(f"dev DB에 연결하지 못했습니다({type(e).__name__}). 해외 VPN이 켜져 있으면 끄고, 회사 네트워크인지 확인하세요(SKILL.md의 VPN 제어).")
     try:
         await a.run(c, a)
     except asyncpg.PostgresError as e:
