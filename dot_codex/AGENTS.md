@@ -29,6 +29,7 @@
 - 기능 단위 Notion 문서(기획·개발 정리, 작업 결과)를 쓰거나 댓글 피드백으로 고칠 때는 `feature-notion-doc` 스킬을 따른다.
 - "wireframe"·"와이어프레임" 입력이나 Notion 문서에 화면 흐름·진입점·기획 제안을 HTML 와이어프레임 블록으로 넣을 때는 `notion-html-wireframe` 스킬을 따른다.
 - 사용자가 "Interview"·"인터뷰"라고 입력하면 `interview` 스킬을 따른다.
+- "rough to polish"·"러프 투 폴리시" 입력이나 일단 끝까지 돌아가게 만든 뒤 비평받아 다듬으라는 요청은 `rough-to-polish` 스킬을 따른다.
 - 로컬 git worktree나 로컬 브랜치 정리 요청은 `git-worktree-branch-cleanup` 스킬을 따른다.
 
 # 임시 worktree 정리와 GitKraken 경로 관리
