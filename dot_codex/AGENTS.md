@@ -27,6 +27,7 @@
 - crushpop과 offblank 두 브랜드의 화면을 비교·검증하라는 요청은 `brand-variant-check` 스킬을 따른다.
 - development를 main에 반영하기 위한 커밋 목록 정리, 커밋 제외, main·prod-deploy 대상 PR 요청은 `release-commit-list` 스킬을 따른다.
 - crushpop·offblank dev에서 테스트 계정의 성인인증을 넣기·해제·만료시키는 요청은 `adult-verification-dev` 스킬을 따른다.
+- dev DB 데이터를 고쳐 테스트하라는 요청이나, 검증에 필요한 상태를 화면 조작만으로 만들기 어려울 때는 `dev-db-test` 스킬을 따른다. dev DB의 데이터 변경은 따로 확인받지 않는다.
 - 기능 단위 Notion 문서(기획·개발 정리, 작업 결과)를 쓰거나 댓글 피드백으로 고칠 때는 `feature-notion-doc` 스킬을 따른다.
 - "wireframe"·"와이어프레임" 입력이나 Notion 문서에 화면 흐름·진입점·기획 제안을 HTML 와이어프레임 블록으로 넣을 때는 `notion-html-wireframe` 스킬을 따른다.
 - 사용자가 "Interview"·"인터뷰"라고 입력하면 `interview` 스킬을 따른다.
