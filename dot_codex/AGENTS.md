@@ -33,6 +33,7 @@
 - 사용자가 "Interview"·"인터뷰"라고 입력하면 `interview` 스킬을 따른다.
 - "rough to polish"·"러프 투 폴리시" 입력이나 일단 끝까지 돌아가게 만든 뒤 비평받아 다듬으라는 요청은 `rough-to-polish` 스킬을 따른다.
 - 로컬 git worktree나 로컬 브랜치 정리 요청은 `git-worktree-branch-cleanup` 스킬을 따른다.
+- "요약해줘"·"공유하게 정리해줘"처럼 조사·작업 내용의 요약을 요청하면 `share-summary` 스킬의 형식(현상·원인·근거·아직 확인하지 못한 것·제안)으로 작성한다.
 
 # 임시 worktree 정리와 GitKraken 경로 관리
 
