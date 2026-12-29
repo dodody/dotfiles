@@ -8,6 +8,8 @@
 
 # 작업별 스킬
 
+- `/bugticket` 입력이나 Crispy Workspace 버그 티켓 생성 요청은 `bugticket` 스킬을 따른다.
+
 - `review` 입력이나 PR·코드 리뷰 요청은 `review` 스킬로 Test Plan 실행 결과와 프로젝트 코드 규칙 준수 여부를 확인한다.
 
 - QA 관련 Notion 링크나 Crashlytics 이슈 링크로 조사·수정·검증을 시작하면 `qa-work-doc` 스킬을 따라 `QA 작업 정리` 문서를 만들거나 갱신한다.
